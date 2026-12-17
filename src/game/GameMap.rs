@@ -39,4 +39,20 @@ impl GameMap {
             println!("{}) {}", i + 1, country.get_name());
         }
     }
+
+    pub fn get_countries(&self) -> &Vec<Country> {
+        &self.maat
+    }
+
+    pub fn set_countries(&mut self, countries: Vec<Country>) {
+        self.maat = countries;
+    }
+
+    pub fn other_countries_turn(&mut self, player_name: &str) {
+        for country in self.maat.iter_mut() {
+            if !country.get_is_conquered() && country.get_name() != player_name {
+                country.expand_army();
+            }
+        }
+    }
 }

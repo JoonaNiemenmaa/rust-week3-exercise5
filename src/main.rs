@@ -114,7 +114,12 @@ fn main() {
 
                 player.conquer_nation(choice, String::new());
             }
+            3 => {
+                player.expand_army();
+            }
             _ => println!("Invalid game input. Try again."),
         };
+
+        game_map.other_countries_turn(player.get_country().get_name());
     }
 }

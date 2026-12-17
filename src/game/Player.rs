@@ -48,4 +48,8 @@ impl Player {
             println!("You have lost your war against Finland. You have been conquered.");
         }
     }
+
+    pub fn expand_army(&mut self) {
+        self.country.expand_army();
+    }
 }
