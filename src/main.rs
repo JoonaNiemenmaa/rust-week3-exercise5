@@ -120,6 +120,11 @@ fn main() {
             _ => println!("Invalid game input. Try again."),
         };
 
+        if player.get_country().get_is_conquered() {
+            println!("Game over!");
+            break;
+        }
+
         game_map.other_countries_turn(player.get_country().get_name());
     }
 }

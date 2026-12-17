@@ -45,6 +45,7 @@ impl Player {
                 .set_army_size(self.country.get_army_size() + target.get_army_size());
             println!("You have conquered {}.", target.get_name());
         } else {
+            self.country.set_is_conquered(true);
             println!("You have lost your war against Finland. You have been conquered.");
         }
     }
