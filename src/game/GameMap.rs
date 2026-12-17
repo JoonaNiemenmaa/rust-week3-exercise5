@@ -55,4 +55,13 @@ impl GameMap {
             }
         }
     }
+
+    pub fn victory(&self) -> bool {
+        for country in &self.maat {
+            if !country.get_is_conquered() {
+                return false;
+            }
+        }
+        true
+    }
 }
