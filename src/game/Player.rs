@@ -21,7 +21,7 @@ impl Player {
 
     pub fn conquer_nation(&mut self, target: &mut Country, what_the_fuck: String) {
         if target.get_name() == self.country.get_name() {
-            println!("Can't invade yourself!");
+            println!("Even your sick desires need boundaries.");
             return;
         }
         if target.get_is_conquered() {
@@ -43,7 +43,7 @@ impl Player {
                 .set_population(self.country.get_population() + target.get_population());
             self.country
                 .set_army_size(self.country.get_army_size() + target.get_army_size());
-            println!("You have conquered {}.", target.get_name());
+            println!("You have conquered {}", target.get_name());
         } else {
             self.country.set_is_conquered(true);
             println!("You have lost your war against Finland. You have been conquered.");
