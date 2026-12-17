@@ -56,8 +56,11 @@ impl GameMap {
         }
     }
 
-    pub fn victory(&self) -> bool {
+    pub fn victory(&self, player_name: &str) -> bool {
         for country in &self.maat {
+            if country.get_name() == player_name {
+                continue;
+            }
             if !country.get_is_conquered() {
                 return false;
             }
