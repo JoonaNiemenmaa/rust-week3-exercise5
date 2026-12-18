@@ -60,7 +60,7 @@ impl Country {
     }
 
     pub fn expand_army(&mut self) {
-        if self.armeijan_koko + 50_000 > self.väestö {
+        if self.armeijan_koko + 50_000 <= self.väestö {
             self.armeijan_koko += 50_000;
         }
     }

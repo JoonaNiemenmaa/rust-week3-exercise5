@@ -19,7 +19,7 @@ impl Player {
         self.country.print();
     }
 
-    pub fn conquer_nation(&mut self, target: &mut Country, what_the_fuck: String) {
+    pub fn conquer_nation(&mut self, target: &mut Country, _why_is_this_needed: String) {
         if target.get_name() == self.country.get_name() {
             println!("Even your sick desires need boundaries.");
             return;
